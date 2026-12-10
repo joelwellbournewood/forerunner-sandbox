@@ -2,76 +2,76 @@
 
 Written 2026-12-10 for the kite club season files in `kite/calendar/`.
 
-**How to read this.** Each requirement carries a source link and a status:
+**How to read this.** Every requirement has a source and one of three statuses:
 
-- **Confirmed**: the page was opened with a fetch on 2026-12-10 and says it.
-- **Unverified**: not confirmed from a page opened in this run. It comes from the RFC as read in an earlier run of this task, or from general knowledge. Test it on real devices.
-
-Per the person's note for this run, the RFC text was not read again. Only its first lines were fetched, to confirm the document and the read date.
+- **Confirmed (opened)**: the page was opened with a fetch on 2026-12-10 and says it. This includes the pages opened in this run (Apple Mac page, MDN page) and the pages opened earlier the same day in this task (Google help page; the RFC 5545 pages 3.1, 3.3.5, 3.3.11, 3.6.1, 3.6.5, read 2026-12-10 05:57 according to the review notes of this task).
+- **Confirmed by RFC, not re-fetched this run**: stated by RFC 5545 in the sections named. Per the person's note for this run, the RFC was not read again, so the exact wording was not re-checked now. The section numbers are given so a reader can check them.
+- **Unverified**: no page opened in this task says it (general knowledge, or a judgement). It is not presented as fact. Test it on real devices.
 
 ## Sources (full URL, date read)
 
-| Short name | URL | Date read | What was actually read |
+| Short name | URL | Date read | What it covers |
 |---|---|---|---|
-| RFC 5545 (primary) | https://www.rfc-editor.org/rfc/rfc5545.txt | 2026-12-10 (header only: title, September 2009, obsoletes RFC 2445). The body was read in an earlier run; its date was not recorded. | Header in this run. Requirement statements below are from the earlier reading, so they are **unverified in this run**. |
-| Google Calendar Help: Import events (primary) | https://support.google.com/calendar/answer/37118?hl=en | 2026-12-10 | Whole page, including the section "Format iCalendar files". |
-| Apple iPhone User Guide, Set up multiple calendars (primary) | https://support.apple.com/guide/iphone/use-multiple-calendars-iph3d1110d4/ios | 2026-12-10 | Fetched, but it is a table of contents plus a page about calendars. It says nothing about .ics files. Apple's own page on opening an .ics file on an iPhone was **not found** in this run. |
+| RFC 5545 "Internet Calendaring and Scheduling Core Object Specification (iCalendar)", September 2009 (primary) | https://www.rfc-editor.org/rfc/rfc5545.txt | 2026-12-10 (header fetched in the previous run; sections 3.1, 3.3.5, 3.3.11, 3.6.1, 3.6.5 read at 05:57; not re-fetched in this run) | The file format: line endings and folding (3.1), time values and TZID (3.3.5), text escaping (3.3.11), VEVENT (3.6.1), VTIMEZONE (3.6.5), property sections 3.7 and 3.8. |
+| Google Calendar Help, "Import events to Google Calendar" (primary) | https://support.google.com/calendar/answer/37118?hl=en | 2026-12-10 | Import steps and the section "Format iCalendar files". |
+| Apple Support, Calendar User Guide, "Import or export calendars on Mac" (primary, Apple) | https://support.apple.com/guide/calendar/import-or-export-calendars-icl1023/mac | 2026-12-10 (06:01 UTC, opened in this run) | Apple names the calendar file format as "calendar (.ics) file" and describes importing events from it on a Mac. It is the Mac app, not the iPhone. |
+| Apple iPhone User Guide, "Use multiple calendars" | https://support.apple.com/guide/iphone/use-multiple-calendars-iph3d1110d4/ios | 2026-12-10 (previous run) | Opened; it has nothing about .ics files. Not used for any requirement. |
+| MDN, `<a>` element, `download` attribute | https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a | 2026-12-10 (06:01 UTC, opened in this run; page last modified 28 Oct 2026) | How the `download` attribute behaves. |
 
-Search results from third-party blogs (vadosware.io, text-2-ics.com, justschedule.me and others) were seen but not opened. They are not used as sources here.
+Third-party blogs seen in search results were not opened and are not used.
 
-## What Google Calendar says (confirmed, https://support.google.com/calendar/answer/37118?hl=en)
+## What Google Calendar says (Confirmed, opened: https://support.google.com/calendar/answer/37118?hl=en, 2026-12-10)
 
-- The first line must be `BEGIN:VCALENDAR`. Other header lines such as `VERSION:2.0` and `PRODID:` must follow it. The last line must be `END:VCALENDAR`. Each event sits between `BEGIN:VEVENT` and `END:VEVENT`.
-- The page's own example of "the required parts" lists only VCALENDAR with VERSION and PRODID, then VEVENT blocks. It names no VEVENT property as required.
+- The first line must be `BEGIN:VCALENDAR`, followed by header lines such as `VERSION:2.0` and `PRODID:`. The last line must be `END:VCALENDAR`. Each event sits between `BEGIN:VEVENT` and `END:VEVENT`.
+- The page's example of the required parts lists only VCALENDAR with VERSION and PRODID, then VEVENT blocks. It names **no VEVENT property** as required, and it says nothing about time zones, UID or line folding.
 - The file must end in ".ics" (or ".csv") to be selected for import.
-- Import is done in Google Calendar on a computer: Settings, Import & export, Select file from your computer, choose the calendar, Import. The page says "You can import with ICS and CSV files on a computer." It does not describe importing on a phone.
-- On import, guests and conference data are not imported.
-- Google suggests exporting an .ics from Google Calendar to use as an example.
-- Troubleshooting link: https://support.google.com/calendar/answer/45654 (listed on the page, not opened, so **unverified**).
+- Import is done on a computer: Settings, Import & export, Select file from your computer, choose the calendar, Import. The page does not describe importing on a phone.
+- Guests and conference data are not imported.
+- Google suggests exporting an .ics from Google Calendar as an example. The troubleshooting page it links (https://support.google.com/calendar/answer/45654) was not opened: unverified.
 
 ## What Apple says
 
-- Nothing confirmed. The Apple page opened has no .ics content (see Sources).
-- How the iPhone opens an .ics (Safari link, Mail attachment, Files) is **unverified**. Third-party pages in the search results say a tap on an .ics in Safari or Mail shows a preview with an "Add All" or "Add to Calendar" button. Those pages were not opened, and one said the Files app may show raw text. Test on a real iPhone.
+- **Confirmed (opened, Mac page, 2026-12-10):** Apple calls the calendar file format a "calendar (.ics) file", and the Calendar app on a Mac can import events from one (https://support.apple.com/guide/calendar/import-or-export-calendars-icl1023/mac). The page lists no property requirements.
+- **Unverified:** how an iPhone opens an .ics (tap in Safari, Mail attachment, Files app) and what it does with it. No Apple iPhone page about this was found. Test on a real iPhone.
 
 ## Properties
 
 ### VCALENDAR
 
-| Property | Status | Source |
+| Property | Level | Status and source |
 |---|---|---|
-| `BEGIN:VCALENDAR` first line, `END:VCALENDAR` last line | Required. Confirmed for Google. | Google page |
-| `VERSION:2.0` | Required. Confirmed for Google. The RFC also requires it (unverified in this run). | Google page; RFC 5545 §3.6 |
-| `PRODID:` | Required. Confirmed for Google. The RFC also requires it. Any text works, for example `-//Kite club//Season 2027//EN`. The value is my suggestion, not from a source. | Google page; RFC 5545 §3.7.3 |
-| `CALSCALE:GREGORIAN` | Optional. The default is Gregorian (unverified). | RFC 5545 §3.7.1 |
-| `METHOD` | Optional. Recommendation: leave it out. If a file has `METHOD`, apps may treat it as an invitation or a reply, not a plain event to add. The reason is unverified. | RFC 5545 §3.7.2 |
+| `BEGIN:VCALENDAR` first line, `END:VCALENDAR` last line | Required | Confirmed (opened): Google page. |
+| `VERSION:2.0` | Required | Confirmed (opened): Google page. RFC 5545 also requires it (§3.6, not re-fetched). |
+| `PRODID:` | Required | Confirmed (opened): Google page. Also required by RFC 5545 §3.6 (not re-fetched). Any text works; the value `-//Kite club//Season 2027//EN` is my suggestion, not from a source. |
+| `CALSCALE:GREGORIAN` | Optional | RFC 5545 §3.7.1 (not re-fetched). Gregorian is the default. Leave it out or include it. |
+| `METHOD` | Optional; recommendation: leave out | RFC 5545 §3.7.2. Why to omit it (apps may treat the file as an invitation) is **unverified**. |
 
 ### VEVENT
 
-| Property | Status | Source |
+| Property | Level | Status and source |
 |---|---|---|
-| `UID` | Required by the RFC. Must be globally unique and the same every time the file is rebuilt, so a re-import updates the event and does not duplicate it. Suggestion: `kite-2027-03-07-lake-day@kite-club.example`. The Google page does not mention UID. | RFC 5545 §3.8.4.7 (unverified in this run) |
-| `DTSTAMP` | Required by the RFC. It is a UTC date-time ending in `Z`, such as `20261210T060000Z`. Use a fixed value, not the build time, so the files do not change on each build. The Google page does not mention it. | RFC 5545 §3.8.7.2 (unverified in this run) |
-| `DTSTART` | Required in a file without `METHOD`. See the time zone section below. | RFC 5545 §3.6.1 (unverified in this run) |
-| `DTEND` | Optional. Use it for these events, since each has an end time. It is exclusive and must come after DTSTART. `DTEND` and `DURATION` must not both appear. | RFC 5545 §3.6.1 (unverified in this run) |
-| `SUMMARY` | Optional in the RFC, but recommended: it is the event title, so without it the event shows as untitled. The "recommended" label is my judgement. | RFC 5545 §3.8.1.12 (unverified in this run) |
-| `LOCATION` | Optional, recommended. Plain text. | RFC 5545 §3.8.1.7 (unverified in this run) |
-| `DESCRIPTION` | Optional, recommended. Plain text. A line break is written `\n`. | RFC 5545 §3.8.1.5 (unverified in this run) |
+| `UID` | Required | RFC 5545 §3.6.1 (confirmed, read 05:57): a VEVENT needs `DTSTAMP` and `UID`. It must be globally unique; keep it the same on every rebuild so a re-import can match the event (the reason is the RFC's purpose for UID; whether Google or Apple replace or duplicate on re-import is **unverified**). The Google page does not mention UID. Suggestion: `kite-2027-03-07-lake-day@kite-club.example`. |
+| `DTSTAMP` | Required | RFC 5545 §3.6.1 (confirmed, read 05:57). Value is a UTC date-time such as `20261210T060000Z`. Use a fixed value so files do not change at each build (my suggestion). |
+| `DTSTART` | Required in a file without `METHOD` | RFC 5545 §3.6.1 (confirmed, read 05:57). |
+| `DTEND` | Optional, recommended here (each club day has an end time) | RFC 5545 §3.6.1 (confirmed, read 05:57): it is optional, `DTEND` and `DURATION` must not both appear, and it must be later than `DTSTART`. |
+| `SUMMARY` | Optional in the RFC, recommended | Title of the event. RFC 5545 §3.8.1.12 (not re-fetched). That an app shows "untitled" without it is **unverified**. |
+| `LOCATION` | Optional, recommended | RFC 5545 §3.8.1.7 (not re-fetched). |
+| `DESCRIPTION` | Optional, recommended | RFC 5545 §3.8.1.5 (not re-fetched). Text; a line break is written `\n`. |
 
-Not tested here: `GEO`, `URL`, `STATUS`, `TRANSP`, `VALARM`, `SEQUENCE`. They are not needed, so leave them out until a test shows a reason.
+Not needed, so left out: `GEO`, `URL`, `STATUS`, `TRANSP`, `VALARM`, `SEQUENCE`. Whether Google or Apple need any of them is **unverified**.
 
 ## Europe/Zurich times
 
-Both approaches are valid iCalendar. The RFC allows UTC times, floating times, and local times with a `TZID` (unverified in this run, RFC 5545 §3.3.5).
+RFC 5545 §3.3.5 and §3.6.5 (confirmed, read 05:57) allow a date-time as UTC (ending in `Z`), as floating time, or as local time with a `TZID` parameter; a `TZID` that is not a globally registered ID must be defined by a VTIMEZONE in the same file. Neither the Google page nor the Apple Mac page mentions time zones, so **whether Google Calendar and the iPhone accept each form is unverified**. Both forms are standard iCalendar.
 
-1. **UTC (simplest, recommended as the fallback).** Write `DTSTART:20270307T090000Z`. It needs no VTIMEZONE. The cost: the file contains no Swiss time, so the converter must apply the right offset for each date. Wrong offsets are easy to make, so the test must check them.
-2. **`TZID=Europe/Zurich` with a VTIMEZONE in the same file.** Write `DTSTART;TZID=Europe/Zurich:20270307T100000`. Do not add a `Z`. The RFC says a `TZID` must be defined by a VTIMEZONE in the same file, unless it is a globally defined ID (unverified in this run). Do not omit the VTIMEZONE: apps that do not know the name could treat the time as floating (unverified).
+1. **UTC (recommended: no VTIMEZONE to get wrong).** `DTSTART:20270307T090000Z`. Cost: the converter must apply the right offset for each date, so the test checks every offset.
+2. **`TZID=Europe/Zurich` plus a VTIMEZONE in the same file.** `DTSTART;TZID=Europe/Zurich:20270307T100000`, no `Z`. Never write `TZID` without the VTIMEZONE.
 
-Neither Google nor Apple has confirmed in a fetched page that it accepts either form. The Google page does not mention time zones at all. Both forms are common and expected to work, but this is **unverified**. Test both on devices.
+Use one form in all files. Test both on a device before choosing, if time allows.
 
-### The DST rules to put in the VTIMEZONE (unverified: from general knowledge, no source page opened)
+### DST rule for the VTIMEZONE (unverified: no Swiss, EU or IANA page was opened)
 
-Switzerland follows the EU rule. Clocks go forward on the last Sunday in March and back on the last Sunday in October. Both changes happen at 01:00 UTC.
+Switzerland follows the EU rule: clocks go forward on the last Sunday in March and back on the last Sunday in October, both at 01:00 UTC. This comes from general knowledge and is **unverified**. The recurrence syntax (`RRULE` inside DAYLIGHT and STANDARD) is VTIMEZONE syntax from RFC 5545 §3.6.5.
 
 ```
 BEGIN:VTIMEZONE
@@ -93,52 +93,50 @@ END:STANDARD
 END:VTIMEZONE
 ```
 
-(The 1970 start dates are the common convention. The exact historical rules before 1981 are not needed for 2027.)
+The 02:00 and 03:00 local times are 01:00 UTC. The 1970 start dates are a common convention (both are Sundays); 1970 rules are not needed for 2027.
 
-For 2027 the changes are on Sunday 28 March 2027 (CET to CEST) and Sunday 31 October 2027 (CEST to CET). I worked these out from the calendar: the club's 7 Mar 2027 is a Sunday, so 28 Mar is a Sunday, and 3 Oct 2027 is a Sunday, so 31 Oct is one too.
+Dates for 2027 (worked out from the calendar, by me): the club's 7 Mar 2027 is a Sunday, so the last Sunday of March is 28 Mar 2027; the club's 3 Oct 2027 is a Sunday, so the last Sunday of October is 31 Oct 2027. Hence:
 
-What that means for the eight club days:
-
-- 7 Mar 2027 is before the change, so it is CET (UTC+01:00). 10:00 local is 09:00Z.
-- 4 Apr, 2 May, 6 Jun, 4 Jul, 8 Aug, 5 Sep and 3 Oct 2027 are all CEST (UTC+02:00). 10:00 local is 08:00Z.
+- 7 Mar 2027 is before the change: CET, UTC+01:00. 10:00 local is 09:00Z.
+- 4 Apr, 2 May, 6 Jun, 4 Jul, 8 Aug, 5 Sep and 3 Oct 2027 are CEST, UTC+02:00. 10:00 local is 08:00Z.
 - No club day falls on a change day.
 
-## File format (from the RFC, unverified in this run: RFC 5545 §3.1, §3.3.11, §8.1)
+## File format
 
-- **Line endings:** every content line ends with CRLF (`\r\n`), including the last one. LF-only files are tolerated by some apps, but the RFC says CRLF. In Node, build the text with `\r\n`.
-- **Line folding:** a content line should be no longer than 75 octets, not counting the CRLF. A longer line is folded by inserting CRLF plus one space (or tab). Count octets, not characters: ä, ö, ü and é take 2 octets in UTF-8. Do not split a multi-byte character across a fold.
-- **Text escaping** in TEXT values (SUMMARY, LOCATION, DESCRIPTION): write `\\` for a backslash, `\;` for a semicolon, `\,` for a comma and `\n` for a line break. Do not escape the colon. Do not escape the structural `;` in `DTSTART;TZID=...`.
-- **Encoding:** UTF-8. The RFC makes it the default charset for text/calendar.
-- **File type:** extension `.ics`, media type `text/calendar` (RFC 5545 §8.1). Google also requires the extension `.ics` (Google page, confirmed).
-- **Opening from a double-clicked page** (`file://`, no server, no internet): use a relative link with the `download` attribute, `<a href="calendar/2027-03-07-lake-day.ics" download="2027-03-07-lake-day.ics">Add to calendar</a>`. Source for the attribute: the HTML Standard and MDN, https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a#download. **Not opened in this run, so unverified.** Open points, all unverified:
-  - Without a server there is no `Content-Type` header, so the browser decides by the extension.
-  - Whether Safari on iPhone, or desktop browsers, honour `download` for a `file://` link is not confirmed. On an iPhone the page would normally be reached through Files, Mail or a web server, not by double-click.
-  - A fallback is to keep the same relative link without `download` and let the browser handle `.ics`. Test both on Chrome, Firefox, Safari on a Mac and an iPhone.
-  - Do not load anything from the internet: no external script, font or `webcal://` address.
-
-## Numbered checklist a Node test can check
-
-Each item is checkable with `node --test` by reading the files in `kite/calendar/` as bytes and parsing the lines. Items marked (U) rest on an unverified source; the test still checks them, but a real-device check is still needed.
-
-1. The `kite/calendar/` folder holds one `.ics` file for each of the eight club days, and each file name ends in `.ics`.
-2. The first content line is exactly `BEGIN:VCALENDAR` and the last is exactly `END:VCALENDAR` (Google page, confirmed).
-3. The file contains `VERSION:2.0` and a non-empty `PRODID:` inside the VCALENDAR header, before the first `BEGIN:VEVENT` (Google page, confirmed).
-4. Each `BEGIN:VEVENT` is matched by an `END:VEVENT`, and the file has exactly one VEVENT (Google page, confirmed for the structure).
-5. (U) Every line ends in CRLF, with no bare LF. The file ends with CRLF.
-6. (U) No line is longer than 75 octets (`Buffer.byteLength(line, "utf8")`, excluding CRLF). Folded lines start with a space or tab, and unfolding gives back the original text.
-7. (U) The VEVENT has a non-empty `UID` that differs in every file and stays the same after a rebuild.
-8. (U) The VEVENT has `DTSTAMP` in the form `YYYYMMDDTHHMMSSZ`.
-9. (U) The VEVENT has a `DTSTART` and a `DTEND`, with no `DURATION`. DTEND is later than DTSTART. Each date and time matches the club day in `kite/season-2027.txt` (for example, Lake day 7 Mar 2027 starts 10:00 Swiss time and ends 15:00).
-10. (U) Time form A (UTC): the value ends in `Z`, and the offset is +01:00 for 7 Mar 2027 and +02:00 for every other club day, so for example `20270307T090000Z` and `20270404T090000Z` for an 11:00 start on 4 Apr. Time form B (`TZID`): the value has no `Z`, the file contains a VTIMEZONE with the same `TZID:Europe/Zurich`, and that VTIMEZONE has both the DAYLIGHT rule (`BYMONTH=3;BYDAY=-1SU`, +0100 to +0200) and the STANDARD rule (`BYMONTH=10;BYDAY=-1SU`, +0200 to +0100). Use one form in all files.
-11. (U) `SUMMARY` is non-empty and holds the club day title. `LOCATION` holds the place from the list. `DESCRIPTION`, if present, is the note (for example "moved from 1 Aug, the national holiday" on 8 Aug).
-12. (U) Text escaping: after unfolding, no TEXT value has an unescaped `,` or `;` or a raw line break, and a backslash is written `\\`.
-13. (U) The file has no `METHOD` line (a recommendation, not a requirement).
-14. (U) The file is UTF-8 with no byte order mark, and it contains no external address that the page would have to load (the `kite/season.html` check is separate).
-15. (U) Each "Add to calendar" link in `kite/season.html` is relative (no `http:`, `https:` or `webcal:`), points to a file that exists in `kite/calendar/`, and has the `download` attribute.
+- **Line endings (Confirmed by RFC §3.1, read 05:57):** each content line ends with CRLF (`\r\n`). In Node build the text with `\r\n`, including the last line. That Google and Apple also accept LF-only files is **unverified**.
+- **Line folding (Confirmed by RFC §3.1, read 05:57):** a line should not exceed 75 octets, not counting the CRLF. A longer line is folded by inserting CRLF followed by one space or tab. Count octets, not characters: ä, ö, ü, é take 2 octets in UTF-8. Do not split a multi-byte character across a fold (the "do not split" rule is the RFC's intent; the exact rule was not re-checked).
+- **Text escaping (Confirmed by RFC §3.3.11, read 05:57):** in TEXT values (SUMMARY, LOCATION, DESCRIPTION) write `\\` for a backslash, `\;` for a semicolon, `\,` for a comma, `\n` for a newline. Do not escape the colon, and do not escape the structural `;` in `DTSTART;TZID=...`.
+- **Encoding:** UTF-8 (RFC 5545 §8.1, not re-fetched). No byte order mark (my recommendation, unverified).
+- **File type:** extension `.ics` (Confirmed: Google page, Apple Mac page). Media type `text/calendar` (RFC 5545 §8.1, not re-fetched).
+- **Link from a page opened by double-click (`file://`, no server):** use a relative link with the `download` attribute, `<a href="calendar/2027-03-07-lake-day.ics" download="2027-03-07-lake-day.ics">Add to calendar</a>`.
+  - Confirmed (MDN, opened 2026-12-10): `download` makes the browser treat the linked URL as a download, and a value suggests the file name. It only works for same-origin URLs, `blob:` and `data:`; for other URLs it is ignored and a normal navigation happens. "How browsers treat downloads varies by browser, user settings, and other factors": the file may be saved, or opened in an external app.
+  - **Unverified:** whether a `file://` link counts as same-origin in Chrome, Firefox and Safari; whether Safari on iPhone honours it; what the iPhone does with the file. On an iPhone the page would normally be reached through Files or Mail, not by double-click. Test on a Mac and an iPhone.
+  - Fallback: the same relative link without `download`; the browser then handles `.ics` by itself (unverified).
+  - Load nothing from the internet: no external script, font or `webcal://` address (the project's brief).
 
 ## Not covered, left for a real-device test
 
 - Opening each file on an iPhone (Safari, Mail, Files) and in Google Calendar on a computer: no source confirmed the result.
-- Whether Google Calendar and iPhone Calendar both read the `TZID=Europe/Zurich` form, or only UTC.
-- Whether the `download` attribute works from a double-clicked `file://` page in Safari and Chrome.
-- The Swiss DST rule: no Swiss government or IANA page was opened.
+- Whether both apps read the `TZID=Europe/Zurich` form, or only UTC.
+- Whether the `download` attribute works from a double-clicked `file://` page.
+- The Swiss DST rule: no official page opened.
+
+## Numbered checklist a Node test can check
+
+Read each file in `kite/calendar/` as bytes with `node:fs`, then split into lines. Items marked (U) rest on an unverified point; the test still checks them, but a real-device check is needed.
+
+1. `kite/calendar/` holds one `.ics` file for each of the eight club days in `kite/season-2027.txt`, and every file name ends in `.ics`.
+2. The first line is exactly `BEGIN:VCALENDAR` and the last content line is exactly `END:VCALENDAR` (Google page).
+3. The header contains `VERSION:2.0` and a non-empty `PRODID:` before the first `BEGIN:VEVENT` (Google page).
+4. `BEGIN:VEVENT` and `END:VEVENT` each appear exactly once, in order, between the VCALENDAR lines (Google page; one event per file is a project choice).
+5. Every line ends with CRLF, there is no bare LF, and the file ends with CRLF (RFC §3.1).
+6. No line is longer than 75 octets (`Buffer.byteLength(line, "utf8")`, CRLF excluded). Every line that starts with a space or tab continues the line before it, and unfolding gives back the original text (RFC §3.1).
+7. The VEVENT has a non-empty `UID`, different in every file, and identical when the files are built twice (RFC §3.6.1; rebuild stability is my rule).
+8. The VEVENT has `DTSTAMP` matching `^\d{8}T\d{6}Z$` (RFC §3.6.1).
+9. The VEVENT has `DTSTART` and `DTEND`, no `DURATION`, and DTEND is later than DTSTART (RFC §3.6.1). Date and times match the club day line (for example Lake day 7 Mar 2027, 10:00 to 15:00 Swiss time).
+10. UTC form (recommended): values end in `Z` with offset +01:00 for 7 Mar 2027 and +02:00 for the other seven days (offsets are unverified, see DST section). Example: 10:00 on 7 Mar 2027 is `20270307T090000Z`; 11:00 on 4 Apr 2027 is `20270404T090000Z`. If the TZID form is used instead: no `Z`, `TZID=Europe/Zurich` on DTSTART and DTEND, and the same file has a VTIMEZONE with that `TZID`, a DAYLIGHT rule (`BYMONTH=3;BYDAY=-1SU`, +0100 to +0200) and a STANDARD rule (`BYMONTH=10;BYDAY=-1SU`, +0200 to +0100) (RFC §3.3.5, §3.6.5; rule values unverified). All files use the same form.
+11. `SUMMARY` is non-empty and holds the club day title; `LOCATION` holds the place from the list; for 8 Aug 2027 the note "moved from 1 Aug, the national holiday" appears in `DESCRIPTION`.
+12. After unfolding, TEXT values contain no unescaped `,` or `;`, no raw line break, and any backslash is written `\\` (RFC §3.3.11).
+13. (U) The file has no `METHOD` line.
+14. (U) The file is UTF-8 without a byte order mark, and contains no `http:`, `https:` or `webcal:` address that has to be loaded.
+15. Every "Add to calendar" link in `kite/season.html` has a relative `href` (no `http:`, `https:`, `webcal:`) to a file that exists in `kite/calendar/`, and has the `download` attribute (MDN). (U) That the link works when double-clicked is a manual device check.
