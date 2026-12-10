@@ -36,3 +36,34 @@ test('page has no forbidden things', () => {
   assert.ok(!/style=|type="module"|https?:\/\//.test(html));
   assert.ok(html.includes('<footer>Kite club, since 2026 · <a href="index.html">Club home</a></footer>'));
 });
+
+test('browser wiring with a fake DOM: list, leaders, links, hidden', () => {
+  const mk = (tag) => ({ tag, children: [], hidden: false, className: '', textContent: '', href: '',
+    appendChild(c) { this.children.push(c); }, listeners: {},
+    addEventListener(e, f) { this.listeners[e] = f; } });
+  const els = { 'club-days': mk('ul'), month: mk('select'), 'next-club-day': mk('p') };
+  els.month.value = 'all';
+  const doc = { getElementById: (id) => els[id], createElement: mk };
+  const lw = {};
+  new Function('window', src)(lw);
+  lw.KITE_CLUB_LEADERS = {};
+  new Function('window', readFileSync(fileURLToPath(new URL('./leaders.js', import.meta.url)), 'utf8'))(lw);
+  lw.KITE_CLUB_DAYS = days;
+  new Function('window', 'document', readFileSync(fileURLToPath(new URL('./season.js', import.meta.url)), 'utf8'))(lw, doc);
+  const items = els['club-days'].children;
+  assert.equal(items.length, 8);
+  const text = (li) => li.children.map((c) => c.textContent).join('|');
+  assert.equal(items[0].children[0].tag, 'h2');
+  assert.match(text(items[0]), /Led by Anna/);
+  assert.match(text(items[1]), /Led by Marco/);
+  assert.match(text(items[3]), /Led by Lea/);
+  assert.doesNotMatch(text(items[2]), /Led by/);
+  assert.equal(items[0].children.at(-1).children[0].href, 'calendar/2027-03-07-lake-day.ics');
+  assert.ok(els['next-club-day'].textContent.length > 0);
+  els.month.value = '8';
+  els.month.listeners.change();
+  assert.deepEqual(items.map((i) => i.hidden), [true, true, true, true, true, false, true, true]);
+  els.month.value = 'all';
+  els.month.listeners.change();
+  assert.ok(items.every((i) => !i.hidden));
+});

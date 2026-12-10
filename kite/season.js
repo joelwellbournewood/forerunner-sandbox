@@ -71,7 +71,7 @@
     days.forEach(function (d) {
       var li = document.createElement('li');
       li.className = 'club-day';
-      var h = document.createElement('h3');
+      var h = document.createElement('h2');
       h.textContent = d.title;
       li.appendChild(h);
       var p = document.createElement('p');
