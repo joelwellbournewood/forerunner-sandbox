@@ -1,0 +1,25 @@
+body {
+  font-family: Georgia, serif;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+  line-height: 1.5;
+  color: #222;
+  background: #fffdf8;
+}
+nav a {
+  margin-right: 1rem;
+}
+ul.books {
+  padding-left: 1.2rem;
+}
+.shelf {
+  font-size: 0.85em;
+  color: #666;
+}
+footer {
+  margin-top: 2rem;
+  border-top: 1px solid #ccc;
+  padding-top: 0.5rem;
+  color: #555;
+}
