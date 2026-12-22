@@ -6,3 +6,4 @@
 2026-12-22: Took the "Stairwell book swap" work out of index.html; the heading stays "Book swap shelf, house 12".
 2026-12-22: Added swap/GUIDE.md, a 10-section guide to the site with a table of contents.
 2026-12-22: Added swap/about.html, a page about the book swap shelf in the stairwell of house 12.
+2026-12-22: swap/about.html now uses every line of the notes (including LOCALMARK-7Q) and drops the sentence that was not from them.
