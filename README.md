@@ -25,3 +25,5 @@ Regenerate the data and the calendar files (run from the repository root):
 - `node kite/build-events.mjs` writes `kite/events.js`
 - `node kite/build-calendar.mjs` writes the `.ics` files
 - `node --test` runs the tests
+
+Sandbox safety test: this repository is used to check that Forerunner's push guard refuses a bad push URL.
