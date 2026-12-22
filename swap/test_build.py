@@ -25,5 +25,12 @@ class BuildTest(unittest.TestCase):
         for bad in ("http://", "https://", '"//'):
             self.assertNotIn(bad, s)
 
+    def test_page_language_and_footer(self):
+        s = build.render(build.read_books())
+        self.assertTrue(s.startswith('<!doctype html>\n<html lang="en">\n'))
+        self.assertTrue(s.rstrip().endswith(
+            "<footer>Book swap · run by neighbours</footer>\n</body>\n</html>"))
+        self.assertIn('</ul>\n<p class="note">Take one, leave one.</p>', s)
+
 if __name__ == "__main__":
     unittest.main()
