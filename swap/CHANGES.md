@@ -2,3 +2,4 @@
 2026-12-22: Added swap/rules.html with the four shelf rules.
 2026-12-22: Home page heading in index.html changed to "Stairwell book swap".
 2026-12-22: Home page heading in index.html changed to "Book swap shelf, house 12".
+2026-12-22: Home page index.html keeps the words "Stairwell book swap" as a line under the heading.
