@@ -13,6 +13,6 @@ Test files in `kite/tests/` are named after what they check, and each starts wit
 - `season-page.test.js`: Next club day and month filter logic with a fixed clock (today is 2027-03-01, no reading of the real clock; winter-time and summer-time cases, after the last day); static checks of season.html (plain script tags, nothing external, no style attribute, house footer and head); calendar links point to existing files.
 - `index-links.test.js`: links from index.html and events.html to season.html; README.md mentions the season page.
 
-Note: `kite/events-js.test.mjs` and `kite/build-calendar.test.mjs` rewrite events.js and the .ics files while other files run in parallel, so the new tests retry a read until the file is complete.
+Note: `kite/events-js.test.mjs` and `kite/build-calendar.test.mjs` build events.js and the .ics files into a temporary folder and compare them with the committed files; they no longer write into kite/.
 
 Tests never change source files.
