@@ -1,11 +1,12 @@
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-import build
-
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 
+import build  # noqa: E402
 
 class BuildTest(unittest.TestCase):
     def test_matches_committed_file(self):
@@ -23,7 +24,6 @@ class BuildTest(unittest.TestCase):
         s = (HERE / "books.html").read_text(encoding="utf-8")
         for bad in ("http://", "https://", '"//'):
             self.assertNotIn(bad, s)
-
 
 if __name__ == "__main__":
     unittest.main()
