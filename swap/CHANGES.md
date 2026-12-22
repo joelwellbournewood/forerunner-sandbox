@@ -5,3 +5,4 @@
 2026-12-22: Home page index.html keeps the words "Stairwell book swap" as a line under the heading.
 2026-12-22: Took the "Stairwell book swap" work out of index.html; the heading stays "Book swap shelf, house 12".
 2026-12-22: Added swap/GUIDE.md, a 10-section guide to the site with a table of contents.
+2026-12-22: Added swap/about.html, a page about the book swap shelf in the stairwell of house 12.
