@@ -25,3 +25,5 @@ Regenerate the data and the calendar files (run from the repository root):
 - `node kite/build-events.mjs` writes `kite/events.js`
 - `node kite/build-calendar.mjs` writes the `.ics` files
 - `node --test` runs the tests
+
+The book swap shelf website lives in the folder `swap/`.
