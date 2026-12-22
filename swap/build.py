@@ -21,8 +21,8 @@ HEAD = """<!DOCTYPE html>
 <ul class="books">
 """
 
-TAIL = """<li>Take one, leave one.</li>
-</ul>
+TAIL = """</ul>
+<p class="note">Take one, leave one.</p>
 </main>
 <footer>Book swap · run by neighbours</footer>
 </body>
