@@ -12,3 +12,4 @@
 - 2026-12-23: Linked rules.html from the list of pages in index.html.
 - 2026-12-23: Added a second list, "Books we do not take" (school books older than ten years, wet books), to rules.html.
 - 2026-12-23: Added the line "Questions? Ring at flat 3." at the end of the main text of about.html.
+- 2026-12-23: Added the line "Thank you to everyone who gave a book." at the end of the main text of books.html.
