@@ -26,7 +26,7 @@ Goal: A small website for the book swap shelf in our stairwell
 - Never push to `main`. Do each piece of work on its own branch and open a pull request.
 - Branches that start with `fr/` are Forerunner's work; use a prefix of your own.
 - Each Forerunner merges its own pull requests; leave the others' to them.
-- The Forerunner that made this project merges the pull requests it opens itself once its critic accepted them.
+- The person who made this project presses Merge in Forerunner for the pull requests its Forerunner opens.
 - Merge commits only, and do not rebase a branch that holds merged-in work.
 - "Builds on #4 (not merged yet)" in a pull request means: merge #4 first.
 
