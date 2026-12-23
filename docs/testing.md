@@ -2,7 +2,7 @@
 
 ## Commands
 
-Run `node --test` from the project root. It runs `kite/tests/*.test.js` and the older `kite/*.test.mjs`. Tests use only node:test and node:assert, no dependencies.
+Run `node --test` from the project root. It runs `kite/tests/*.test.js`, the older `kite/*.test.mjs`, and the reading club tests `reading-club/check.test.mjs` and `reading-club/next-date.test.mjs`. Tests use only node:test and node:assert, no dependencies.
 
 Reading club: `node reading-club/check.mjs` prints PASS/FAIL lines and exits 1 on any problem (such as a broken link). Its tests: `node --test reading-club/check.test.mjs`.
 
