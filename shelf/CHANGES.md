@@ -8,3 +8,4 @@
 - 2026-12-23: Added check_links.py (run: python3 shelf/check_links.py), which reads every page and reports links to missing files; its first run found 0 broken links, so no page needed a fix.
 - 2026-12-23: Added events.html, the swap evenings page (first Friday of each month, 19:00, in the stairwell), linked from index.html and sitemap.html.
 - 2026-12-23: Added the line "Swap evening: every first Friday, 19:00", linking to events.html, under the heading on every page.
+- 2026-12-23: Added rules.html, the shelf rules page with three rules, linked from sitemap.html.
