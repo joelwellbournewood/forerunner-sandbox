@@ -15,3 +15,4 @@
 - 2026-12-23: Added the line "Thank you to everyone who gave a book." at the end of the main text of books.html.
 - 2026-12-23: Added the line "Books change every month." right under the table in books.html.
 - 2026-12-23: Added the line "The stairwell is open from 7 to 22." to about.html.
+- 2026-12-23: Added a fourth rule, "No noise after 22.", to the numbered list in rules.html.
