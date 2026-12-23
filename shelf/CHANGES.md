@@ -6,3 +6,4 @@
 - 2026-12-23: Added about.html, who looks after the shelf and how to give books.
 - 2026-12-23: Added sitemap.html, linking every page, and a link to it from index.html.
 - 2026-12-23: Added check_links.py (run: python3 shelf/check_links.py), which reads every page and reports links to missing files; its first run found 0 broken links, so no page needed a fix.
+- 2026-12-23: Added events.html, the swap evenings page (first Friday of each month, 19:00, in the stairwell), linked from index.html and sitemap.html.
