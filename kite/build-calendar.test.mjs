@@ -1,29 +1,42 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { readFileSync, readdirSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadDays, toUtc, fold } from './build-calendar.mjs';
+import { loadDays, toUtc, fold, buildAll } from './build-calendar.mjs';
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
-const script = here('./build-calendar.mjs');
 const dir = here('./calendar/');
 const days = loadDays(readFileSync(here('./events.js'), 'utf8'));
 
-function snapshot() {
-  return Object.fromEntries(readdirSync(dir).map((f) => [f, readFileSync(dir + f)]));
+function snapshot(folder = dir) {
+  return Object.fromEntries(readdirSync(folder).map((f) => [f, readFileSync(join(folder, f))]));
 }
 function unfold(text) {
   return text.replace(/\r\n[ \t]/g, '').split('\r\n');
 }
+// Writes the generated files into a temporary folder (never into the project) and returns them.
+function buildInTemp() {
+  const tmp = mkdtempSync(join(tmpdir(), 'kite-calendar-'));
+  try {
+    for (const [name, text] of Object.entries(buildAll(days))) writeFileSync(join(tmp, name), text);
+    return snapshot(tmp);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
 
 test('running twice gives identical files; nine files', () => {
-  execFileSync(process.execPath, [script]);
-  const a = snapshot();
-  execFileSync(process.execPath, [script]);
-  const b = snapshot();
+  const a = buildInTemp();
+  const b = buildInTemp();
+  const committed = snapshot();
   assert.deepEqual(Object.keys(a).sort(), Object.keys(b).sort());
-  for (const k of Object.keys(a)) assert.ok(a[k].equals(b[k]), k);
+  assert.deepEqual(Object.keys(a).sort(), Object.keys(committed).sort());
+  for (const k of Object.keys(a)) {
+    assert.ok(a[k].equals(b[k]), k);
+    assert.ok(a[k].equals(committed[k]), 'committed ' + k + ' is up to date');
+  }
   assert.equal(Object.keys(a).length, 9);
   assert.ok('season-2027.ics' in a);
   for (const d of days) assert.ok(d.slug + '.ics' in a);
