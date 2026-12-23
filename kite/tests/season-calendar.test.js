@@ -41,9 +41,11 @@ const NAMES = [
 // so wait until a read returns a complete file (ends with END:VCALENDAR + CRLF).
 function readCal(file) {
   let buf;
-  for (let i = 0; i < 200; i++) {
+  for (let i = 0; i < 2000; i++) {
     buf = fs.readFileSync(file);
     if (buf.toString('utf8').endsWith('END:VCALENDAR\r\n')) return buf;
+    // Wait 1 ms so the writer can finish; a tight loop can end while the file is still empty.
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1);
   }
   return buf;
 }
