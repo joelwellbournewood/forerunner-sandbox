@@ -11,3 +11,4 @@
 - 2026-12-23: Added rules.html, the shelf rules page with three rules, linked from sitemap.html.
 - 2026-12-23: Linked rules.html from the list of pages in index.html.
 - 2026-12-23: Added a second list, "Books we do not take" (school books older than ten years, wet books), to rules.html.
+- 2026-12-23: Added the line "Questions? Ring at flat 3." at the end of the main text of about.html.
