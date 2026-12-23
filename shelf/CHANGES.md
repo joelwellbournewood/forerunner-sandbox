@@ -9,3 +9,4 @@
 - 2026-12-23: Added events.html, the swap evenings page (first Friday of each month, 19:00, in the stairwell), linked from index.html and sitemap.html.
 - 2026-12-23: Added the line "Swap evening: every first Friday, 19:00", linking to events.html, under the heading on every page.
 - 2026-12-23: Added rules.html, the shelf rules page with three rules, linked from sitemap.html.
+- 2026-12-23: Linked rules.html from the list of pages in index.html.
