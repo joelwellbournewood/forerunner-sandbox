@@ -8,6 +8,8 @@ Reading club: `node reading-club/check.mjs` prints PASS/FAIL lines and exits 1 o
 
 Next meeting date: `node reading-club/next-date.mjs 2026-12-23` prints the first Thursday strictly after the given date (`2027-01-07`). Its tests: `node --test reading-club/next-date.test.mjs`.
 
+Run `python3 -m unittest discover -s swap` from the project root for the book swap site. It runs `swap/test_build.py` with the Python standard library only, no dependencies.
+
 ## Layers
 
 Test files in `kite/tests/` are named after what they check, and each starts with a `// Checks:` line.
@@ -19,6 +21,10 @@ Test files in `kite/tests/` are named after what they check, and each starts wit
 - `reading-club/check.test.mjs`: the check script passes on the real pages (both files exist, links resolve both ways, required text present) and fails on temporary copies with a broken link, a missing file or missing text.
 - `reading-club/next-date.test.mjs`: first Thursday before, on and after the date, year end, months starting or ending on a Thursday, leap day, bad input, and the command line (output, exit codes 0, 1, 2).
 
-Note: `kite/events-js.test.mjs` and `kite/build-calendar.test.mjs` rewrite events.js and the .ics files while other files run in parallel, so the new tests retry a read until the file is complete.
+Note: `kite/events-js.test.mjs` and `kite/build-calendar.test.mjs` build events.js and the .ics files into a temporary folder and compare them with the committed files; they no longer write into kite/.
+
+The book swap test is in `swap/`:
+
+- `test_build.py`: builds books.html from books.csv into a temporary folder and compares it byte for byte with the committed swap/books.html; HTML escaping of titles and authors; twelve books in books.csv and no http://, https:// or // URLs in books.html; the page starts with `<!doctype html>` and `<html lang="en">`, the list ends with "Take one, leave one." and the page ends with the house footer.
 
 Tests never change source files.
