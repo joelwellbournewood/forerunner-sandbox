@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Report every href or src in shelf/*.html that points to a missing local file.
 
-Run: python3 shelf/check_links.py
+Run: python3 shelf/check_links.py [folder]
 Exits 1 when any broken link is found, else 0.
 """
 import sys
@@ -23,9 +23,11 @@ class Links(HTMLParser):
                 self.found.append((self.getpos()[0], name, value))
 
 
-def main():
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    root = Path(argv[0]).resolve() if argv else HERE
     broken = 0
-    for page in sorted(HERE.glob("*.html")):
+    for page in sorted(root.glob("*.html")):
         parser = Links()
         parser.feed(page.read_text(encoding="utf-8"))
         for line, name, value in parser.found:
